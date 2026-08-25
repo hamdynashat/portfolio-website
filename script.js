@@ -1,686 +1,353 @@
-// Theme Customization Menu
-const themeMenuToggle = document.getElementById('theme-menu-toggle');
-const themeMenu = document.getElementById('theme-menu');
-const closeThemeMenu = document.getElementById('close-theme-menu');
-const colorOptions = document.querySelectorAll('.color-option');
-const floatingIconsToggle = document.getElementById('floating-icons-toggle');
-const animationsToggle = document.getElementById('animations-toggle');
-const floatingIcons = document.querySelector('.floating-icons');
-const body = document.body;
+(function () {
+    "use strict";
 
-// Check for saved preferences
-const currentTheme = localStorage.getItem('theme') || 'dark';
-const floatingIconsEnabled = localStorage.getItem('floating-icons') !== 'false';
-const animationsEnabled = localStorage.getItem('animations') !== 'false';
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Apply saved preferences
-body.setAttribute('data-theme', currentTheme);
-floatingIconsToggle.checked = floatingIconsEnabled;
-animationsToggle.checked = animationsEnabled;
+    const html = document.documentElement;
+    const themeToggle = document.getElementById("theme-toggle");
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("nav-links");
+    const navWrap = document.querySelector(".nav-wrap");
+    const toTop = document.getElementById("to-top");
+    const yearEl = document.getElementById("year");
+    const toastEl = document.getElementById("toast");
 
-if (!floatingIconsEnabled) {
-    floatingIcons.classList.add('hidden');
-}
-
-if (!animationsEnabled) {
-    body.classList.add('no-animations');
-}
-
-// Update active color option
-updateActiveColorOption(currentTheme);
-
-// Theme menu toggle
-themeMenuToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    themeMenu.classList.toggle('active');
-});
-
-// Close theme menu
-closeThemeMenu.addEventListener('click', () => {
-    themeMenu.classList.remove('active');
-});
-
-// Close menu when clicking outside
-document.addEventListener('click', (e) => {
-    if (!themeMenu.contains(e.target) && !themeMenuToggle.contains(e.target)) {
-        themeMenu.classList.remove('active');
-    }
-});
-
-// Color theme options
-colorOptions.forEach(option => {
-    option.addEventListener('click', () => {
-        const theme = option.getAttribute('data-theme');
-        body.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
-        updateActiveColorOption(theme);
+    themeToggle.addEventListener("click", function () {
+        const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("hn-theme", next);
     });
-});
 
-// Floating icons toggle
-floatingIconsToggle.addEventListener('change', () => {
-    const enabled = floatingIconsToggle.checked;
-    localStorage.setItem('floating-icons', enabled);
-    
-    if (enabled) {
-        floatingIcons.classList.remove('hidden');
-    } else {
-        floatingIcons.classList.add('hidden');
+    function closeMenu() {
+        navLinks.classList.remove("is-open");
+        hamburger.classList.remove("is-open");
+        hamburger.setAttribute("aria-expanded", "false");
     }
-});
 
-// Animations toggle
-animationsToggle.addEventListener('change', () => {
-    const enabled = animationsToggle.checked;
-    localStorage.setItem('animations', enabled);
-    
-    if (enabled) {
-        body.classList.remove('no-animations');
-    } else {
-        body.classList.add('no-animations');
-    }
-});
+    hamburger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const open = navLinks.classList.toggle("is-open");
+        hamburger.classList.toggle("is-open", open);
+        hamburger.setAttribute("aria-expanded", String(open));
+    });
 
-function updateActiveColorOption(theme) {
-    colorOptions.forEach(option => {
-        option.classList.remove('active');
-        if (option.getAttribute('data-theme') === theme) {
-            option.classList.add('active');
+    document.addEventListener("click", function (e) {
+        if (navLinks.classList.contains("is-open") && !navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+            closeMenu();
         }
     });
-}
 
-// Mobile Navigation Toggle
-const hamburger = document.getElementById('hamburger');
-const navMenu = document.getElementById('nav-menu');
-
-hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    hamburger.classList.toggle('active');
-    
-    // Close menu when clicking outside
-    if (navMenu.classList.contains('active')) {
-        document.addEventListener('click', closeMenuOnOutsideClick);
-    } else {
-        document.removeEventListener('click', closeMenuOnOutsideClick);
-    }
-});
-
-function closeMenuOnOutsideClick(event) {
-    if (!navMenu.contains(event.target) && !hamburger.contains(event.target)) {
-        navMenu.classList.remove('active');
-        hamburger.classList.remove('active');
-        document.removeEventListener('click', closeMenuOnOutsideClick);
-    }
-}
-
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        hamburger.classList.remove('active');
-        document.removeEventListener('click', closeMenuOnOutsideClick);
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && navLinks.classList.contains("is-open")) {
+            closeMenu();
+            hamburger.focus();
+        }
     });
-});
 
-// Smooth scrolling for navigation links with active state
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            // Remove active class from all nav links
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
+    navLinks.querySelectorAll(".nav-link").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+    });
+
+    const progressBar = document.getElementById("progress-bar");
+    const scene = document.querySelector(".scene");
+    let scrollTicking = false;
+
+    function updateScrollFx() {
+        const y = window.scrollY;
+        navWrap.classList.toggle("is-scrolled", y > 24);
+        toTop.classList.toggle("is-visible", y > 600);
+        if (progressBar) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+        }
+        if (scene && !prefersReduced) {
+            scene.style.transform = "translateY(" + y * 0.08 + "px)";
+        }
+        scrollTicking = false;
+    }
+
+    window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollFx);
+        }
+    }, { passive: true });
+
+    updateScrollFx();
+
+    toTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    });
+
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const spyLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const spiedSections = spyLinks
+        .map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+        })
+        .filter(Boolean);
+
+    const spy = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                spyLinks.forEach(function (link) {
+                    link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
+                });
             });
-            
-            // Add active class to clicked link
-            this.classList.add('active');
-            
-            // Smooth scroll to target
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
+        },
+        { rootMargin: "-40% 0px -55% 0px" }
+    );
+
+    spiedSections.forEach(function (section) {
+        spy.observe(section);
+    });
+
+    const revealObserver = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
             });
-            
-            // Close mobile menu if open
-            navMenu.classList.remove('active');
-            hamburger.classList.remove('active');
-        }
-    });
-});
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
 
-// Update active navigation link on scroll
-window.addEventListener('scroll', () => {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const currentSectionElement = document.getElementById('current-section');
-    
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
-        }
-    });
-    
-    // Update navigation links
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
+    document.querySelectorAll(".reveal").forEach(function (el) {
+        revealObserver.observe(el);
     });
 
-    // Update current section display
-    if (currentSectionElement) {
-        const sectionNames = {
-            'home': 'Home',
-            'about': 'About',
-            'what-i-do': 'Services',
-            'skills': 'Skills',
-            'projects': 'Projects',
-            'experience': 'Experience',
-            'contact': 'Contact'
-        };
-        currentSectionElement.textContent = sectionNames[current] || 'Home';
-    }
-});
+    const roles = ["Flutter Developer", "Software Engineer", "Mobile Architect"];
+    const roleEl = document.getElementById("role-type");
 
-// Navbar background change on scroll
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    const currentTheme = body.getAttribute('data-theme');
-    
-    if (window.scrollY > 100) {
-        if (currentTheme === 'dark') {
-            navbar.style.background = 'rgba(10, 10, 15, 0.95)';
-            navbar.style.boxShadow = '0 8px 32px rgba(0, 212, 255, 0.15), 0 0 0 1px rgba(0, 212, 255, 0.2)';
-        } else {
-            navbar.style.background = 'rgba(250, 248, 245, 0.95)';
-            navbar.style.boxShadow = '0 8px 32px rgba(139, 115, 85, 0.2)';
-        }
-    } else {
-        if (currentTheme === 'dark') {
-            navbar.style.background = 'rgba(10, 10, 15, 0.85)';
-            navbar.style.boxShadow = '0 8px 32px rgba(0, 212, 255, 0.1), 0 0 0 1px rgba(0, 212, 255, 0.1)';
-        } else {
-            navbar.style.background = 'rgba(250, 248, 245, 0.85)';
-            navbar.style.boxShadow = '0 8px 32px rgba(139, 115, 85, 0.1)';
+    function runTyper() {
+        if (!prefersReduced) {
+            let roleIndex = 0;
+            let charIndex = 0;
+            let deleting = false;
+
+            function step() {
+                const word = roles[roleIndex];
+                charIndex += deleting ? -1 : 1;
+                roleEl.textContent = word.slice(0, charIndex);
+
+                let delay = deleting ? 38 : 74;
+                if (!deleting && charIndex === word.length) {
+                    delay = 2100;
+                    deleting = true;
+                } else if (deleting && charIndex === 0) {
+                    deleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    delay = 420;
+                }
+                setTimeout(step, delay);
+            }
+            step();
+        } else if (roleEl) {
+            roleEl.textContent = roles[0];
         }
     }
-});
 
-// Intersection Observer for fade-in animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+    runTyper();
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+    document.querySelectorAll(".meter").forEach(function (meter) {
+        meter.style.setProperty("--level", (meter.dataset.level || 50) + "%");
     });
-}, observerOptions);
 
-// Observe elements for animation
-document.addEventListener('DOMContentLoaded', () => {
-    const animatedElements = document.querySelectorAll('.about, .what-i-do, .skills, .projects, .experience, .contact');
-    animatedElements.forEach(el => {
-        el.classList.add('fade-in');
-        observer.observe(el);
-    });
-});
-
-// Initialize EmailJS (replace with your actual public key)
-(function() {
-    // Check if EmailJS is available and configured
-    if (typeof emailjs !== 'undefined') {
-        emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your actual public key
+    if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".metric-card, .skill-card, .project-card, .cert-card").forEach(function (card) {
+            card.classList.add("spotlight");
+            card.addEventListener("pointermove", function (e) {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+                card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+            });
+        });
     }
-})();
 
-// Form submission handling with EmailJS
-const contactForm = document.querySelector('.contact-form form');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Get form data
-        const name = contactForm.querySelector('input[type="text"]').value;
-        const email = contactForm.querySelector('input[type="email"]').value;
-        const subject = contactForm.querySelector('input[placeholder="Subject"]').value;
-        const message = contactForm.querySelector('textarea').value;
-        
-        // Simple validation
-        if (!name || !email || !subject || !message) {
-            showNotification('Please fill in all fields.', 'error');
+    const counters = document.querySelectorAll(".count");
+
+    function renderCount(el, value, decimals) {
+        el.textContent = value.toFixed(decimals);
+    }
+
+    function animateCount(el) {
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+
+        if (prefersReduced) {
+            renderCount(el, target, decimals);
             return;
         }
-        
-        // Email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            showNotification('Please enter a valid email address.', 'error');
-            return;
+
+        const duration = 1500;
+        const start = performance.now();
+
+        function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            renderCount(el, target * eased, decimals);
+            if (progress < 1) requestAnimationFrame(tick);
         }
-        
-        // Get submit button
-        const submitBtn = contactForm.querySelector('.btn-primary');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Sending...';
-        submitBtn.disabled = true;
-        
-        // Prepare template parameters
-        const templateParams = {
-            from_name: name,
-            from_email: email,
-            subject: subject,
-            message: message,
-            to_email: 'hamdynashat125@gmail.com' // Your email
-        };
-        
-        // Check if EmailJS is properly configured
-        if (typeof emailjs === 'undefined' || 
-            'YOUR_PUBLIC_KEY'.includes('YOUR_') || 
-            'YOUR_SERVICE_ID'.includes('YOUR_')) {
-            // Fallback: Open email client with pre-filled message
-            const emailBody = `Hello Hamdy,\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}\n\nBest regards,\n${name}`;
-            const mailtoLink = `mailto:hamdynashat125@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-            
-            window.open(mailtoLink);
-            showNotification('Your email client will open with a pre-filled message. Please send it to complete your contact request.', 'info');
-            contactForm.reset();
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-            return;
-        }
-        
-        // Send email using EmailJS
-        emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
-            .then(function(response) {
-                console.log('SUCCESS!', response.status, response.text);
-                showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
-                contactForm.reset();
-            })
-            .catch(function(error) {
-                console.log('FAILED...', error);
-                // Fallback to mailto if EmailJS fails
-                const emailBody = `Hello Hamdy,\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}\n\nBest regards,\n${name}`;
-                const mailtoLink = `mailto:hamdynashat125@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-                
-                showNotification('Direct email sending failed. Opening your email client as backup...', 'info');
-                setTimeout(() => {
-                    window.open(mailtoLink);
-                }, 1000);
-            })
-            .finally(function() {
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
+        requestAnimationFrame(tick);
+    }
+
+    const counterObserver = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    animateCount(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
             });
+        },
+        { threshold: 0.5 }
+    );
+
+    counters.forEach(function (el) {
+        counterObserver.observe(el);
     });
-}
 
-// Notification system
-function showNotification(message, type = 'info') {
-    // Remove existing notifications
-    const existingNotification = document.querySelector('.notification');
-    if (existingNotification) {
-        existingNotification.remove();
-    }
-    
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <div class="notification-content">
-            <span class="notification-message">${message}</span>
-            <button class="notification-close">&times;</button>
-        </div>
-    `;
-    
-    // Add to page
-    document.body.appendChild(notification);
-    
-    // Show notification
-    setTimeout(() => {
-        notification.classList.add('show');
-    }, 100);
-    
-    // Auto hide after 5 seconds
-    setTimeout(() => {
-        hideNotification(notification);
-    }, 5000);
-    
-    // Close button functionality
-    notification.querySelector('.notification-close').addEventListener('click', () => {
-        hideNotification(notification);
-    });
-}
+    const tabs = document.querySelectorAll(".tab");
+    const projectCards = document.querySelectorAll(".project-card");
+    const emptyNote = document.getElementById("projects-empty");
 
-function hideNotification(notification) {
-    notification.classList.remove('show');
-    setTimeout(() => {
-        if (notification.parentNode) {
-            notification.parentNode.removeChild(notification);
-        }
-    }, 300);
-}
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            tabs.forEach(function (t) {
+                t.classList.toggle("is-active", t === tab);
+                t.setAttribute("aria-selected", String(t === tab));
+            });
 
-// Typing animation for hero title
-function typeWriter(element, text, speed = 100) {
-    let i = 0;
-    element.innerHTML = '';
-    
-    function type() {
-        if (i < text.length) {
-            element.innerHTML += text.charAt(i);
-            i++;
-            setTimeout(type, speed);
-        }
-    }
-    
-    type();
-}
+            const filter = tab.dataset.filter;
+            let shown = 0;
 
-// Initialize typing animation when page loads
-document.addEventListener('DOMContentLoaded', () => {
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) {
-        const originalText = heroTitle.innerHTML;
-        setTimeout(() => {
-            typeWriter(heroTitle, originalText.replace(/<[^>]*>/g, ''), 50);
-        }, 1000);
-    }
-});
+            projectCards.forEach(function (card) {
+                const match = filter === "all" || card.dataset.category === filter;
+                card.classList.toggle("is-hidden", !match);
+                card.classList.remove("is-entering");
+                if (match) {
+                    shown++;
+                    void card.offsetWidth;
+                    card.classList.add("is-entering");
+                }
+            });
 
-// Counter animation for stats
-function animateCounters() {
-    const counters = document.querySelectorAll('.stat h3');
-    
-    counters.forEach(counter => {
-        const target = parseInt(counter.textContent);
-        const increment = target / 100;
-        let current = 0;
-        
-        const updateCounter = () => {
-            if (current < target) {
-                current += increment;
-                counter.textContent = Math.ceil(current) + (counter.textContent.includes('+') ? '+' : '') + (counter.textContent.includes('%') ? '%' : '');
-                requestAnimationFrame(updateCounter);
-            } else {
-                counter.textContent = target + (counter.textContent.includes('+') ? '+' : '') + (counter.textContent.includes('%') ? '%' : '');
-            }
-        };
-        
-        updateCounter();
-    });
-}
-
-// Trigger counter animation when about section is visible
-const aboutSection = document.querySelector('.about');
-if (aboutSection) {
-    const aboutObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounters();
-                aboutObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    aboutObserver.observe(aboutSection);
-}
-
-// Add hover effects to project cards
-document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-        card.style.transform = 'translateY(-10px) scale(1.02)';
-    });
-    
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'translateY(0) scale(1)';
-    });
-});
-
-// Add hover effects to service cards
-document.querySelectorAll('.service-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-        card.style.transform = 'translateY(-5px) scale(1.02)';
-    });
-    
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'translateY(0) scale(1)';
-    });
-});
-
-// Add click effects to buttons
-document.querySelectorAll('.btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-        // Create ripple effect
-        const ripple = document.createElement('span');
-        const rect = this.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const x = e.clientX - rect.left - size / 2;
-        const y = e.clientY - rect.top - size / 2;
-        
-        ripple.style.width = ripple.style.height = size + 'px';
-        ripple.style.left = x + 'px';
-        ripple.style.top = y + 'px';
-        ripple.classList.add('ripple');
-        
-        this.appendChild(ripple);
-        
-        setTimeout(() => {
-            ripple.remove();
-        }, 600);
-    });
-});
-
-// Parallax effect for hero section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        const rate = scrolled * -0.5;
-        hero.style.transform = `translateY(${rate}px)`;
-    }
-});
-
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
-
-// Smooth theme transitions
-function smoothThemeTransition() {
-    body.style.transition = 'all 0.3s ease';
-    setTimeout(() => {
-        body.style.transition = '';
-    }, 300);
-}
-
-// Enhanced theme toggle with smooth transitions
-themeToggleBtn.addEventListener('click', () => {
-    smoothThemeTransition();
-});
-
-// Add neon glow effects on hover for dark theme
-document.addEventListener('DOMContentLoaded', () => {
-    const currentTheme = body.getAttribute('data-theme');
-    if (currentTheme === 'dark') {
-        addNeonEffects();
-    }
-});
-
-function addNeonEffects() {
-    // Add neon effects to interactive elements
-    const interactiveElements = document.querySelectorAll('.btn, .social-link, .nav-link, .project-card, .service-card');
-    
-    interactiveElements.forEach(element => {
-        element.addEventListener('mouseenter', () => {
-            element.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.3), 0 0 60px rgba(0, 212, 255, 0.1)';
-        });
-        
-        element.addEventListener('mouseleave', () => {
-            element.style.boxShadow = '';
+            emptyNote.hidden = shown > 0;
         });
     });
-}
 
-// Update neon effects when theme changes
-themeToggleBtn.addEventListener('click', () => {
-    setTimeout(() => {
-        const currentTheme = body.getAttribute('data-theme');
-        if (currentTheme === 'dark') {
-            addNeonEffects();
+    const modal = document.getElementById("cert-modal");
+    const modalStage = document.getElementById("modal-stage");
+    const modalTitle = document.getElementById("modal-title");
+    const modalDownload = document.getElementById("modal-download");
+    let lastFocused = null;
+
+    function openModal(data) {
+        modalTitle.innerHTML = data.title;
+        modalDownload.href = data.src;
+        modalStage.innerHTML = "";
+
+        if (data.type === "pdf") {
+            const frame = document.createElement("iframe");
+            frame.src = data.src;
+            frame.title = data.title;
+            modalStage.appendChild(frame);
         } else {
-            // Remove neon effects for light theme
-            const interactiveElements = document.querySelectorAll('.btn, .social-link, .nav-link, .project-card, .service-card');
-            interactiveElements.forEach(element => {
-                element.style.boxShadow = '';
-            });
+            const img = document.createElement("img");
+            img.src = data.src;
+            img.alt = data.title;
+            modalStage.appendChild(img);
         }
-    }, 300);
-});
 
-// Add typing effect to hero description
-function typeDescription() {
-    const heroDescription = document.querySelector('.hero-description');
-    if (heroDescription) {
-        const text = heroDescription.textContent;
-        heroDescription.textContent = '';
-        
-        let i = 0;
-        const typeInterval = setInterval(() => {
-            if (i < text.length) {
-                heroDescription.textContent += text.charAt(i);
-                i++;
-            } else {
-                clearInterval(typeInterval);
-            }
-        }, 30);
+        lastFocused = document.activeElement;
+        modal.hidden = false;
+        modal.classList.remove("is-opening");
+        void modal.offsetWidth;
+        modal.classList.add("is-opening");
+        document.body.style.overflow = "hidden";
+        modal.querySelector(".icon-btn[data-close]").focus();
     }
-}
 
-// Initialize description typing after title
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-        typeDescription();
-    }, 2000);
-});
+    function closeModal() {
+        modal.hidden = true;
+        modal.classList.remove("is-opening");
+        modalStage.innerHTML = "";
+        document.body.style.overflow = "";
+        if (lastFocused) lastFocused.focus();
+    }
 
-// Add scroll-based animations
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const parallaxElements = document.querySelectorAll('.hero::before');
-    
-    parallaxElements.forEach(element => {
-        const speed = 0.5;
-        element.style.transform = `translateY(${scrolled * speed}px)`;
+    document.querySelectorAll(".cert-view").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            openModal({
+                title: btn.dataset.title,
+                src: btn.dataset.src,
+                type: btn.dataset.type
+            });
+        });
     });
-});
 
-// Add smooth reveal animations for sections
-const revealElements = document.querySelectorAll('.skill-category, .project-card, .service-card, .experience-item, .education-item, .cert-item');
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+    modal.addEventListener("click", function (e) {
+        if (e.target.closest("[data-close]")) closeModal();
     });
-}, { threshold: 0.1 });
 
-revealElements.forEach(element => {
-    element.style.opacity = '0';
-    element.style.transform = 'translateY(30px)';
-    element.style.transition = 'all 0.6s ease';
-    revealObserver.observe(element);
-});
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
 
-// Add floating animation to profile image
-document.addEventListener('DOMContentLoaded', () => {
-    const profileImage = document.querySelector('.profile-image img, .profile-placeholder');
-    if (profileImage) {
-        setInterval(() => {
-            profileImage.style.transform = 'translateY(-5px)';
-            setTimeout(() => {
-                profileImage.style.transform = 'translateY(0)';
+    let toastTimer = null;
+
+    function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            toastEl.classList.remove("is-visible");
+        }, 2400);
+    }
+
+    const copyBtn = document.getElementById("copy-email");
+
+    copyBtn.addEventListener("click", function () {
+        const email = copyBtn.dataset.email;
+
+        function success() {
+            copyBtn.classList.add("is-copied");
+            showToast("// email copied to clipboard");
+            setTimeout(function () {
+                copyBtn.classList.remove("is-copied");
             }, 2000);
-        }, 4000);
-    }
-});
+        }
 
-// Add particle effect for dark theme
-function createParticles() {
-    const currentTheme = body.getAttribute('data-theme');
-    if (currentTheme !== 'dark') return;
-    
-    const hero = document.querySelector('.hero');
-    const particleCount = 50;
-    
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.cssText = `
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: rgba(0, 212, 255, 0.5);
-            border-radius: 50%;
-            pointer-events: none;
-            animation: float ${Math.random() * 10 + 10}s infinite linear;
-            left: ${Math.random() * 100}%;
-            top: ${Math.random() * 100}%;
-        `;
-        hero.appendChild(particle);
-    }
-}
+        function legacyCopy() {
+            const helper = document.createElement("textarea");
+            helper.value = email;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            let copied = false;
+            try {
+                copied = document.execCommand("copy");
+            } catch (err) {
+                copied = false;
+            }
+            document.body.removeChild(helper);
+            if (copied) {
+                success();
+            } else {
+                showToast(email);
+            }
+        }
 
-// Add particle animation CSS
-const particleStyle = document.createElement('style');
-particleStyle.textContent = `
-    @keyframes float {
-        0% {
-            transform: translateY(100vh) rotate(0deg);
-            opacity: 0;
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(success, legacyCopy);
+        } else {
+            legacyCopy();
         }
-        10% {
-            opacity: 1;
-        }
-        90% {
-            opacity: 1;
-        }
-        100% {
-            transform: translateY(-100vh) rotate(360deg);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(particleStyle);
-
-// Initialize particles for dark theme
-document.addEventListener('DOMContentLoaded', () => {
-    const currentTheme = body.getAttribute('data-theme');
-    if (currentTheme === 'dark') {
-        createParticles();
-    }
-});
-
-// Update particles when theme changes
-themeToggleBtn.addEventListener('click', () => {
-    setTimeout(() => {
-        const currentTheme = body.getAttribute('data-theme');
-        const existingParticles = document.querySelectorAll('.particle');
-        existingParticles.forEach(particle => particle.remove());
-        
-        if (currentTheme === 'dark') {
-            createParticles();
-        }
-    }, 300);
-});
+    });
+})();

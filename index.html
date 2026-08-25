@@ -1,706 +1,616 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hamdy Nashat - Flutter Developer</title>
+    <title>Hamdy Nashat | Flutter Developer & Software Engineer</title>
+    <meta name="description" content="Portfolio of Hamdy Nashat, a Flutter Developer & Software Engineer in Giza, Egypt. Building scalable cross-platform apps with Flutter, Dart, BLoC and Riverpod.">
+    <meta name="author" content="Hamdy Nashat">
+    <meta property="og:title" content="Hamdy Nashat | Flutter Developer & Software Engineer">
+    <meta property="og:description" content="Computer Science undergraduate architecting scalable cross-platform applications with Flutter, Dart, BLoC and Riverpod.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/img/profile.jpg">
+    <meta name="theme-color" content="#05080f">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%234cc2ff' text-anchor='middle'%3EHN%3C/text%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var t = localStorage.getItem('hn-theme');
+            if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+    <a class="skip-link" href="#home">Skip to content</a>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home">Hamdy Nashat</a>
-            </div>
-            <div class="nav-menu" id="nav-menu">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#what-i-do" class="nav-link">Services</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-            <div class="hamburger" id="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-            <div class="theme-menu-container">
-                <button class="theme-btn" id="theme-menu-toggle">
-                    <i class="fas fa-palette"></i>
+    <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+    <div class="scene" aria-hidden="true">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="grid-layer"></div>
+        <div class="noise"></div>
+    </div>
+
+    <header class="nav-wrap">
+        <nav class="nav container" aria-label="Primary">
+            <a class="brand" href="#home">
+                <span class="brand-mark" aria-hidden="true">HN</span>
+                <span class="brand-name">Hamdy<b>Nashat</b></span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a class="nav-link" href="#skills">Skills</a></li>
+                <li><a class="nav-link" href="#projects">Projects</a></li>
+                <li><a class="nav-link" href="#certifications">Certificates</a></li>
+                <li><a class="nav-link" href="#experience">Experience</a></li>
+                <li><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a class="btn btn-ghost btn-sm nav-cv" href="assets/cv/Hamdy_Nashat_CV.pdf" download>
+                    <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span>CV</span>
+                </a>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+                    <i class="fa-solid fa-sun theme-icon-light" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon theme-icon-dark" aria-hidden="true"></i>
                 </button>
-                <div class="theme-menu" id="theme-menu">
-                    <div class="theme-menu-header">
-                        <h3>Customize Theme</h3>
-                        <button class="close-menu" id="close-theme-menu">
-                            <i class="fas fa-times"></i>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero" aria-label="Introduction">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <p class="status-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        DEPI Round 5 Trainee <span class="dot-sep">&bull;</span> Available for Opportunities
+                    </p>
+                    <h1 class="hero-title">
+                        <span class="line">Hamdy</span>
+                        <span class="line line-accent">Nashat<span class="caret" aria-hidden="true"></span></span>
+                    </h1>
+                    <p class="hero-role mono">
+                        <span id="role-type"></span><span class="type-caret" aria-hidden="true"></span>
+                    </p>
+                    <p class="hero-pitch">
+                        Computer Science undergraduate specialized in architecting scalable cross-platform
+                        applications with <strong>Flutter</strong>, <strong>Dart</strong>, <strong>BLoC</strong> and
+                        <strong>Riverpod</strong>, backed by strong OOP, Data Structures and clean software
+                        engineering practices.
+                    </p>
+                    <div class="hero-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Giza, Egypt</span>
+                        <span class="meta-chip"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Tanta University · CS</span>
+                        <span class="meta-chip"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>Cross-Platform</span>
+                    </div>
+                    <div class="hero-ctas">
+                        <a class="btn btn-primary" href="#projects"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Explore Projects</a>
+                        <a class="btn btn-outline" href="assets/cv/Hamdy_Nashat_CV.pdf" download><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Download CV</a>
+                        <a class="btn btn-text" href="#contact">Contact Me<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="social-row" aria-label="Social profiles">
+                        <a class="social-dot" href="https://github.com/hamdynashat" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        <a class="social-dot" href="https://linkedin.com/in/hamdynashat" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a class="social-dot" href="mailto:hamdynashat125@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                        <a class="social-dot" href="tel:+201010654317" aria-label="Phone"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+                        <span class="social-line" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <div class="hero-visual reveal delay-2">
+                    <div class="portrait-ring" aria-hidden="true"></div>
+                    <figure class="portrait-card">
+                        <div class="portrait-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <img src="assets/img/profile.jpg" alt="Portrait of Hamdy Nashat" width="420" height="420">
+                        <figcaption class="portrait-tag mono">@hamdynashat</figcaption>
+                    </figure>
+                    <span class="float-chip fc-1"><i class="fa-brands fa-flutter" aria-hidden="true"></i>Flutter</span>
+                    <span class="float-chip fc-2"><i class="fa-solid fa-bolt" aria-hidden="true"></i>Dart</span>
+                    <span class="float-chip fc-3"><i class="fa-solid fa-fire" aria-hidden="true"></i>Firebase</span>
+                    <span class="float-chip fc-4"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>BLoC</span>
+                    <span class="float-chip fc-5"><i class="fa-solid fa-cubes" aria-hidden="true"></i>Riverpod</span>
+                </div>
+            </div>
+            <a class="scroll-hint" href="#metrics" aria-label="Scroll to metrics"><span></span></a>
+        </section>
+
+        <section id="metrics" class="metrics section" aria-label="Core metrics">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow mono">01 · By the numbers</p>
+                    <h2 class="section-title">Momentum,<br><em>measured.</em></h2>
+                </div>
+                <div class="metrics-grid">
+                    <article class="metric-card reveal">
+                        <p class="metric-value"><span class="count" data-count="3.5" data-decimals="1">0.0</span><span class="metric-suffix">/4.0</span></p>
+                        <h3 class="metric-label">Computer Science GPA</h3>
+                        <p class="metric-sub">Tanta University, Faculty of Computers &amp; Informatics</p>
+                    </article>
+                    <article class="metric-card reveal delay-1">
+                        <p class="metric-value"><span class="metric-prefix">+</span><span class="count" data-count="230">0</span><span class="metric-suffix">Hrs</span></p>
+                        <h3 class="metric-label">Intensive Mobile &amp; SWE Training</h3>
+                        <p class="metric-sub">Digital Egypt Pioneers Initiative (DEPI)</p>
+                    </article>
+                    <article class="metric-card reveal delay-2">
+                        <p class="metric-value"><span class="count" data-count="5">0</span><span class="metric-suffix">+</span></p>
+                        <h3 class="metric-label">Real-world Projects</h3>
+                        <p class="metric-sub">Cross-platform apps &amp; CS systems research</p>
+                    </article>
+                    <article class="metric-card metric-card-badge reveal delay-3">
+                        <p class="metric-rank mono">TOP&nbsp;<span class="count" data-count="10">0</span></p>
+                        <h3 class="metric-label">AppOut Hackathon Finalist</h3>
+                        <p class="metric-sub">Ranked among 120+ competing teams</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills section" aria-label="Technical skills">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow mono">02 · Arsenal</p>
+                    <h2 class="section-title">Technical<br><em>Skills Matrix</em></h2>
+                </div>
+                <div class="skills-grid">
+                    <article class="skill-card reveal">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+                            <h3>Mobile Development</h3>
+                        </div>
+                        <ul class="chip-row">
+                            <li class="chip">Flutter</li>
+                            <li class="chip">Dart</li>
+                            <li class="chip">BLoC / Cubit</li>
+                            <li class="chip">Riverpod</li>
+                            <li class="chip">Provider</li>
+                            <li class="chip">Clean Architecture</li>
+                            <li class="chip">Feature-First Architecture</li>
+                            <li class="chip">RESTful APIs</li>
+                        </ul>
+                    </article>
+                    <article class="skill-card reveal delay-1">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                            <h3>Database &amp; Cloud</h3>
+                        </div>
+                        <ul class="chip-row">
+                            <li class="chip">Firebase <small>Auth · Realtime DB · Firestore</small></li>
+                            <li class="chip">Hive DB</li>
+                            <li class="chip">SharedPreferences</li>
+                            <li class="chip">SQL</li>
+                            <li class="chip">Supabase</li>
+                        </ul>
+                    </article>
+                    <article class="skill-card reveal delay-2">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                            <h3>Core Software Engineering</h3>
+                        </div>
+                        <ul class="chip-row">
+                            <li class="chip">OOP</li>
+                            <li class="chip">SOLID Principles</li>
+                            <li class="chip">Design Patterns</li>
+                            <li class="chip">Data Structures</li>
+                            <li class="chip">Algorithms</li>
+                            <li class="chip">C++</li>
+                            <li class="chip">Java</li>
+                        </ul>
+                    </article>
+                    <article class="skill-card reveal">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                            <h3>Testing &amp; Quality</h3>
+                        </div>
+                        <ul class="chip-row">
+                            <li class="chip">Unit Testing</li>
+                            <li class="chip">Widget Testing</li>
+                            <li class="chip">Functional Documentation</li>
+                            <li class="chip">Figma-to-Flutter</li>
+                            <li class="chip">Material Design 3</li>
+                        </ul>
+                    </article>
+                    <article class="skill-card reveal delay-1">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+                            <h3>Tools &amp; Workflows</h3>
+                        </div>
+                        <ul class="chip-row">
+                            <li class="chip">Git / GitHub</li>
+                            <li class="chip">Play Console Deployment</li>
+                            <li class="chip">AI-Assisted Development <small>Cursor · Copilot · Prompt Engineering</small></li>
+                        </ul>
+                    </article>
+                    <article class="skill-card reveal delay-2">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+                            <h3>Languages</h3>
+                        </div>
+                        <ul class="lang-list">
+                            <li>
+                                <span class="lang-name">Arabic</span>
+                                <span class="lang-level">Native</span>
+                                <span class="meter" data-level="100" aria-hidden="true"></span>
+                            </li>
+                            <li>
+                                <span class="lang-name">English</span>
+                                <span class="lang-level">C1 Advanced (EF SET)</span>
+                                <span class="meter" data-level="85" aria-hidden="true"></span>
+                            </li>
+                            <li>
+                                <span class="lang-name">French</span>
+                                <span class="lang-level">A2 Beginner</span>
+                                <span class="meter" data-level="30" aria-hidden="true"></span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects section" aria-label="Featured projects">
+            <div class="container">
+                <div class="section-head section-head-split reveal">
+                    <div>
+                        <p class="eyebrow mono">03 · Selected work</p>
+                        <h2 class="section-title">Projects<br><em>showcase.</em></h2>
+                    </div>
+                    <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+                        <button class="tab is-active" role="tab" aria-selected="true" data-filter="all" type="button">All</button>
+                        <button class="tab" role="tab" aria-selected="false" data-filter="mobile" type="button">Mobile Apps</button>
+                        <button class="tab" role="tab" aria-selected="false" data-filter="research" type="button">Research &amp; Systems</button>
+                    </div>
+                </div>
+                <div class="projects-grid" id="projects-grid">
+                    <article class="project-card reveal" data-category="mobile">
+                        <div class="project-visual pv-flow" aria-hidden="true">
+                            <div class="window-chrome"><span></span><span></span><span></span></div>
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-kicker mono">Mobile App</p>
+                            <h3 class="project-title">FocusFlow</h3>
+                            <p class="project-sub">Modular Productivity &amp; Daily Planner App</p>
+                            <p class="project-desc">Production-ready productivity application utilizing Feature-First Clean Architecture, Riverpod-powered Pomodoro &amp; task workflows, zero-latency Hive local storage, and bilingual (AR/EN) dynamic localization with RTL/LTR support.</p>
+                            <ul class="tech-tags">
+                                <li>Flutter</li><li>Dart</li><li>Riverpod</li><li>Hive DB</li><li>Feature-First</li><li>i18n Localization</li>
+                            </ul>
+                            <a class="project-link" href="https://github.com/hamdynashat/FocusFlow" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub Repository<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                    <article class="project-card reveal delay-1" data-category="mobile">
+                        <div class="project-visual pv-sync" aria-hidden="true">
+                            <div class="window-chrome"><span></span><span></span><span></span></div>
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-kicker mono">Mobile App · Team of 5</p>
+                            <h3 class="project-title">Collaborative Shopping List</h3>
+                            <p class="project-sub">Real-Time Family Organizer (CSL)</p>
+                            <p class="project-desc">Real-time multi-user list sync app engineered under Agile Git-flow with a 5-developer team. Integrated Firebase Realtime DB for sub-second synchronization and offline caching fallback.</p>
+                            <ul class="tech-tags">
+                                <li>Flutter</li><li>Dart</li><li>BLoC</li><li>Provider</li><li>Firebase Auth &amp; Realtime DB</li><li>Git Flow</li>
+                            </ul>
+                            <a class="project-link" href="https://github.com/shahdarman/DEPI_project" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub Repository<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                    <article class="project-card reveal delay-2" data-category="mobile">
+                        <div class="project-visual pv-zen" aria-hidden="true">
+                            <div class="window-chrome"><span></span><span></span><span></span></div>
+                            <i class="fa-solid fa-table-cells-large"></i>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-kicker mono">Mobile App</p>
+                            <h3 class="project-title">Pixelify</h3>
+                            <p class="project-sub">Visual Mood Journal &amp; Digital Zen</p>
+                            <p class="project-desc">Minimalist mood logging application built on a "Digital Zen" pixel grid, featuring predictable state management via BLoC &amp; Equatable, alongside multimedia attachment pipelines.</p>
+                            <ul class="tech-tags">
+                                <li>Flutter</li><li>Dart</li><li>flutter_bloc</li><li>Equatable</li><li>Image Picker</li><li>SharedPreferences</li>
+                            </ul>
+                            <a class="project-link" href="https://github.com/hamdynashat/Pixelify" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub Repository<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                    <article class="project-card reveal delay-3" data-category="research">
+                        <div class="project-visual pv-lab" aria-hidden="true">
+                            <div class="window-chrome"><span></span><span></span><span></span></div>
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-kicker mono">Research &amp; Systems</p>
+                            <h3 class="project-title">FlexiFair</h3>
+                            <p class="project-sub">Hybrid CPU Scheduling Research</p>
+                            <p class="project-desc">Novel hybrid CPU scheduling algorithm documented in a 20+ page technical research paper, benchmarked to reduce average turnaround and response times by 15%.</p>
+                            <ul class="tech-tags">
+                                <li>C++</li><li>OS Principles</li><li>Performance Benchmarking</li><li>Algorithms</li>
+                            </ul>
+                            <a class="project-link" href="https://drive.google.com/file/d/1YgpVWMBPvcxUEw84jKG4hH77_FFtojfH/view?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>View Research Paper<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                    <article class="project-card reveal delay-1" data-category="mobile">
+                        <div class="project-visual pv-tasbee" aria-hidden="true">
+                            <div class="window-chrome"><span></span><span></span><span></span></div>
+                            <i class="fa-solid fa-hands-praying"></i>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-kicker mono">Mobile App</p>
+                            <h3 class="project-title">Tasabee7</h3>
+                            <p class="project-sub">Offline Dhikr Utility App</p>
+                            <p class="project-desc">Lightweight offline Islamic companion mobile application tracking 50+ achievement milestones with zero data loss.</p>
+                            <ul class="tech-tags">
+                                <li>Flutter</li><li>Dart</li><li>Local Storage</li><li>Custom State Logic</li>
+                            </ul>
+                            <a class="project-link" href="https://github.com/hamdynashat/tasabee7" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub Repository<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <p class="empty-note mono" id="projects-empty" hidden>// no projects in this category</p>
+            </div>
+        </section>
+
+        <section id="certifications" class="certs section" aria-label="Verified credentials and certifications">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow mono">04 · Proof of work</p>
+                    <h2 class="section-title">Verified Credentials<br><em>&amp; Certifications</em></h2>
+                </div>
+                <div class="certs-grid">
+                    <article class="cert-card reveal">
+                        <div class="cert-top">
+                            <span class="cert-filetype pdf">PDF</span>
+                            <span class="cert-hours mono">+230 HRS</span>
+                        </div>
+                        <h3 class="cert-title">Cross-Platform Mobile App Developer</h3>
+                        <p class="cert-issuer">Digital Egypt Pioneers Initiative (DEPI &amp; MCIT)</p>
+                        <button class="btn btn-sm btn-outline cert-view" type="button"
+                            data-title="Cross-Platform Mobile App Developer · DEPI &amp; MCIT"
+                            data-src="assets/certs/DEPI Certificate.pdf" data-type="pdf">
+                            View Certificate<i class="fa-solid fa-expand" aria-hidden="true"></i>
                         </button>
-                    </div>
-                    <div class="theme-options">
-                        <div class="theme-section">
-                            <h4>Color Scheme</h4>
-                            <div class="theme-colors">
-                                <button class="color-option light" data-theme="light" title="Classic Light Theme">
-                                    <div class="color-preview">
-                                        <span class="color-bg" style="background: #fff"></span>
-                                        <span class="color-accent" style="background: #8B4513"></span>
-                                    </div>
-                                    <span>Classic</span>
-                                </button>
-                                <button class="color-option dark" data-theme="dark" title="Midnight Blue Theme">
-                                    <div class="color-preview">
-                                        <span class="color-bg" style="background: #1a1f23"></span>
-                                        <span class="color-accent" style="background: #00d4ff"></span>
-                                    </div>
-                                    <span>Midnight</span>
-                                </button>
-                                <button class="color-option purple" data-theme="purple" title="Royal Purple Theme">
-                                    <div class="color-preview">
-                                        <span class="color-bg" style="background: #1a0d2e"></span>
-                                        <span class="color-accent" style="background: #9d4edd"></span>
-                                    </div>
-                                    <span>Royal</span>
-                                </button>
-                                <button class="color-option green" data-theme="green" title="Matrix Green Theme">
-                                    <div class="color-preview">
-                                        <span class="color-bg" style="background: #0d1b2a"></span>
-                                        <span class="color-accent" style="background: #00f5a0"></span>
-                                    </div>
-                                    <span>Matrix</span>
-                                </button>
-                                <button class="color-option orange" data-theme="orange" title="Sunset Orange Theme">
-                                    <div class="color-preview">
-                                        <span class="color-bg" style="background: #2d1b0e"></span>
-                                        <span class="color-accent" style="background: #ff6b35"></span>
-                                    </div>
-                                    <span>Sunset</span>
-                                </button>
-                                <button class="color-option pink" data-theme="pink" title="Neon Pink Theme">
-                                    <div class="color-preview">
-                                        <span class="color-bg" style="background: #1f0a1f"></span>
-                                        <span class="color-accent" style="background: #ff0080"></span>
-                                    </div>
-                                    <span>Neon</span>
-                                </button>
-                                <button class="color-option gold" data-theme="gold" title="Luxury Gold Theme">
-                                    <div class="color-preview">
-                                        <span class="color-bg" style="background: #1a1611"></span>
-                                        <span class="color-accent" style="background: #ffd700"></span>
-                                    </div>
-                                    <span>Luxury</span>
-                                </button>
-                                <button class="color-option ocean" data-theme="ocean" title="Ocean Blue Theme">
-                                    <div class="color-preview">
-                                        <span class="color-bg" style="background: #0a1a2a"></span>
-                                        <span class="color-accent" style="background: #00bfff"></span>
-                                    </div>
-                                    <span>Ocean</span>
-                                </button>
-                            </div>
+                    </article>
+                    <article class="cert-card reveal delay-1">
+                        <div class="cert-top">
+                            <span class="cert-filetype pdf">PDF</span>
+                            <span class="cert-hours mono">C1 ADVANCED</span>
                         </div>
-                        <div class="theme-section">
-                            <h4>Floating Icons</h4>
-                            <div class="toggle-option">
-                                <label class="switch">
-                                    <input type="checkbox" id="floating-icons-toggle" checked>
-                                    <span class="slider"></span>
-                                </label>
-                                <span>Show floating icons</span>
-                            </div>
+                        <h3 class="cert-title">EF SET English Certificate</h3>
+                        <p class="cert-issuer">EF Standard English Test</p>
+                        <button class="btn btn-sm btn-outline cert-view" type="button"
+                            data-title="EF SET English Certificate · C1 Advanced"
+                            data-src="assets/certs/EF SET Certificate.pdf" data-type="pdf">
+                            View Certificate<i class="fa-solid fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </article>
+                    <article class="cert-card reveal delay-2">
+                        <div class="cert-top">
+                            <span class="cert-filetype img">IMG</span>
                         </div>
-                        <div class="theme-section">
-                            <h4>Animations</h4>
-                            <div class="toggle-option">
-                                <label class="switch">
-                                    <input type="checkbox" id="animations-toggle" checked>
-                                    <span class="slider"></span>
-                                </label>
-                                <span>Enable animations</span>
-                            </div>
+                        <h3 class="cert-title">Digitera Tech Development Program</h3>
+                        <p class="cert-issuer">Digitera, iCareer &amp; Plan International Egypt (Ready for Tomorrow)</p>
+                        <button class="btn btn-sm btn-outline cert-view" type="button"
+                            data-title="Digitera Tech Development Program"
+                            data-src="assets/certs/ICareer.jpg" data-type="image">
+                            View Certificate<i class="fa-solid fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </article>
+                    <article class="cert-card reveal">
+                        <div class="cert-top">
+                            <span class="cert-filetype pdf">PDF</span>
                         </div>
-                    </div>
+                        <h3 class="cert-title">DEPI Business English Track</h3>
+                        <p class="cert-issuer">DEPI &amp; SYE English Community</p>
+                        <button class="btn btn-sm btn-outline cert-view" type="button"
+                            data-title="DEPI Business English Track · DEPI &amp; SYE"
+                            data-src="assets/certs/Business English.pdf" data-type="pdf">
+                            View Certificate<i class="fa-solid fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </article>
+                    <article class="cert-card reveal delay-1">
+                        <div class="cert-top">
+                            <span class="cert-filetype pdf">PDF</span>
+                        </div>
+                        <h3 class="cert-title">AI for Business Professionals</h3>
+                        <p class="cert-issuer">HP LIFE Foundation</p>
+                        <button class="btn btn-sm btn-outline cert-view" type="button"
+                            data-title="AI for Business Professionals · HP LIFE"
+                            data-src="assets/certs/HP_Life.pdf" data-type="pdf">
+                            View Certificate<i class="fa-solid fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </article>
+                    <article class="cert-card reveal delay-2">
+                        <div class="cert-top">
+                            <span class="cert-filetype img">IMG</span>
+                        </div>
+                        <h3 class="cert-title">Generative AI Application Development Mastery</h3>
+                        <p class="cert-issuer">Udemy</p>
+                        <button class="btn btn-sm btn-outline cert-view" type="button"
+                            data-title="Generative AI Application Development Mastery · Udemy"
+                            data-src="assets/certs/Gen AI Cert.jpg" data-type="image">
+                            View Certificate<i class="fa-solid fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </article>
+                    <article class="cert-card reveal delay-3">
+                        <div class="cert-top">
+                            <span class="cert-filetype img">IMG</span>
+                        </div>
+                        <h3 class="cert-title">Advanced C++ Programming &amp; Data Structures</h3>
+                        <p class="cert-issuer">Udemy</p>
+                        <button class="btn btn-sm btn-outline cert-view" type="button"
+                            data-title="Advanced C++ Programming &amp; Data Structures · Udemy"
+                            data-src="assets/certs/C++ Cert.jpg" data-type="image">
+                            View Certificate<i class="fa-solid fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </article>
+                    <article class="cert-card reveal delay-3">
+                        <div class="cert-top">
+                            <span class="cert-filetype img">IMG</span>
+                        </div>
+                        <h3 class="cert-title">Leadership &amp; Agile Team Collaboration</h3>
+                        <p class="cert-issuer">Udemy</p>
+                        <button class="btn btn-sm btn-outline cert-view" type="button"
+                            data-title="Leadership &amp; Agile Team Collaboration · Udemy"
+                            data-src="assets/certs/Leadership Cert.jpg" data-type="image">
+                            View Certificate<i class="fa-solid fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </article>
                 </div>
             </div>
-        </div>
-    </nav>
+        </section>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    Hi, I'm <span class="highlight">Hamdy Nashat</span>
-                </h1>
-                <h2 class="hero-subtitle">Flutter Developer</h2>
-                <p class="hero-description">
-                    Computer Science student passionate about creating innovative mobile applications and digital experiences that inspire and add value to people's lives.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        <section id="experience" class="experience section" aria-label="Experience and training timeline">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow mono">05 · The journey</p>
+                    <h2 class="section-title">Experience &amp;<br><em>Training Timeline</em></h2>
                 </div>
-            </div>
-            <div class="hero-image">
-                <div class="profile-card">
-                    <div class="profile-image">
-                        <img src="https://i.postimg.cc/4dxPd7Rt/5846131560456242344.jpg" alt="Hamdy Nashat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="profile-placeholder" style="display: none;">
-                            <i class="fas fa-user-circle"></i>
+                <ol class="timeline">
+                    <li class="tl-item reveal">
+                        <div class="tl-node" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-date mono">Jul 2026 - Dec 2026</span>
+                                <span class="tl-status">Current</span>
+                            </div>
+                            <h3 class="tl-role">Flutter Developer Trainee</h3>
+                            <p class="tl-org">DEPI · Digital Egypt Pioneers Initiative · Round 5</p>
+                            <p class="tl-desc">Intensive training covering Clean Architecture, Unit/Widget Testing, Functional Documentation, and automated store deployments.</p>
                         </div>
-                    </div>
-                    <div class="profile-info">
-                        <h3>Hamdy Nashat</h3>
-                        <p>Flutter Developer</p>
-                        <div class="social-links">
-                            <a href="https://linkedin.com/in/hamdynashat" target="_blank" class="social-link"><i class="fab fa-linkedin"></i></a>
-                            <a href="https://github.com/hamdynashat" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
-                            <a href="https://drive.google.com/file/d/1WCnyAShhXd-tYzSx8pM9FWZnsFVi4bx6/view?usp=sharing" target="_blank" class="social-link"><i class="fas fa-file-pdf"></i></a>
+                    </li>
+                    <li class="tl-item reveal">
+                        <div class="tl-node" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-date mono">Jul 2026</span>
+                                <span class="tl-status tl-status-done">Completed</span>
+                            </div>
+                            <h3 class="tl-role">Tech Development Program Trainee</h3>
+                            <p class="tl-org">Digitera · iCareer &amp; Plan International Egypt</p>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                    <li class="tl-item reveal">
+                        <div class="tl-node" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-date mono">Jun 2025 - Dec 2025</span>
+                                <span class="tl-status tl-status-done">Completed</span>
+                            </div>
+                            <h3 class="tl-role">Cross-Platform Mobile Developer Trainee</h3>
+                            <p class="tl-org">DEPI · Digital Egypt Pioneers Initiative · Round 3</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        From a young age, I've always been fascinated by technology and creativity. Whether it was exploring how things work or imagining new ideas, I found joy in blending logic with imagination. That early passion became the foundation of my journey.
-                    </p>
-                    <p>
-                        When I joined the Faculty of Computers & Informatics at Tanta University, I finally had the chance to turn this curiosity into a real career path. As a student, I was eager to push beyond theory and start creating. That's when I discovered Flutter, and it completely transformed the way I looked at software development.
-                    </p>
-                    <p>
-                        What started as experimentation during my second year quickly grew into a deep interest in cross-platform mobile apps—a way to bring ideas to life and share them with the world. Alongside Flutter and Dart, I built skills in UI/UX design, databases, Git/GitHub, testing, and deployment, constantly seeking new challenges to grow.
-                    </p>
-                    <p>
-                        Beyond coding, I express my creative side through content creation, photography, and storytelling. My vision is clear: to become a recognized programmer and digital creator who inspires, entertains, and adds value to people's lives through technology.
-                    </p>
+        <section id="activities" class="activities section" aria-label="Extracurricular activities and competitions">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow mono">06 · Beyond the classroom</p>
+                    <h2 class="section-title">Extracurricular &amp;<br><em>Competitions</em></h2>
                 </div>
-                <div class="about-image">
-                    <div class="image-placeholder">
-                        <img src="https://i.postimg.cc/4dxPd7Rt/5846131560456242344.jpg" alt="Hamdy Nashat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="placeholder-icon" style="display: none;">
-                            <i class="fas fa-code"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="resume-download">
-                    <a href="https://drive.google.com/file/d/1WCnyAShhXd-tYzSx8pM9FWZnsFVi4bx6/view?usp=sharing" target="_blank" class="btn btn-primary">
-                        <i class="fas fa-download"></i> Download Resume
-                    </a>
+                <div class="acts-grid">
+                    <article class="act-card reveal">
+                        <span class="act-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
+                        <h3>Hackathon AppOut</h3>
+                        <p class="act-highlight">Top 10 Finalist (out of 120+ teams)</p>
+                        <p class="act-desc">24-hour MVP delivery under extreme time pressure.</p>
+                    </article>
+                    <article class="act-card reveal delay-1">
+                        <span class="act-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                        <h3>Ibda'a Festival Competition</h3>
+                        <p class="act-highlight">Rapid 48-hour prototyping</p>
+                        <p class="act-desc">From idea to demo plus live technical presentation.</p>
+                    </article>
+                    <article class="act-card reveal delay-2">
+                        <span class="act-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                        <h3>GDG Cairo DevFest</h3>
+                        <p class="act-highlight">Advanced workshops</p>
+                        <p class="act-desc">Deep dives into mobile architecture &amp; developer tooling.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- What I Do Section -->
-    <section id="what-i-do" class="what-i-do">
-        <div class="container">
-            <h2 class="section-title">What I Do</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <h3>Cross-Platform Mobile Apps</h3>
-                    <p>Build high-quality apps for Android & iOS using Flutter & Dart.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-paint-brush"></i>
-                    </div>
-                    <h3>UI/UX Implementation</h3>
-                    <p>Translate prototypes into smooth, user-friendly mobile interfaces.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Clean Code & Architecture</h3>
-                    <p>Apply OOP principles and best practices for scalable apps.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3>Database Integration</h3>
-                    <p>Design, model, and connect apps to SQL databases for real-world functionality.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-puzzle-piece"></i>
-                    </div>
-                    <h3>Problem Solving</h3>
-                    <p>Optimize performance using data structures & algorithms.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fab fa-git-alt"></i>
-                    </div>
-                    <h3>Version Control</h3>
-                    <p>Collaborate on projects with Git & GitHub.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills & Expertise</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Mobile Development</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fab fa-android"></i>
-                            <span>Flutter & Dart</span>
-                            <p>Cross-platform apps, state management, clean architecture</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-code"></i>
-                            <span>Object-Oriented Programming (OOP)</span>
-                            <p>Modular and scalable code design</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-chart-line"></i>
-                            <span>Data Structures & Algorithms</span>
-                            <p>Efficient coding and optimization</p>
+        <section id="contact" class="contact section" aria-label="Contact">
+            <div class="container">
+                <div class="contact-shell reveal">
+                    <div class="contact-copy">
+                        <p class="eyebrow mono">07 · Say hello</p>
+                        <h2 class="section-title">Let's build something<br><em>worth shipping.</em></h2>
+                        <p class="contact-lede">Open to Flutter roles, internships and freelance collaborations. The fastest way to reach me is email or WhatsApp. I usually reply within a day.</p>
+                        <div class="social-row contact-social" aria-label="Social profiles">
+                            <a class="social-dot" href="https://github.com/hamdynashat" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                            <a class="social-dot" href="https://linkedin.com/in/hamdynashat" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                            <a class="social-dot" href="mailto:hamdynashat125@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                            <a class="social-dot" href="tel:+201010654317" aria-label="Phone"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
                         </div>
                     </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Tools & Technologies</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fab fa-git-alt"></i>
-                            <span>Version Control</span>
-                            <p>Git & GitHub collaboration</p>
+                    <div class="contact-cards">
+                        <div class="copy-card">
+                            <p class="copy-label mono">EMAIL · CLICK TO COPY</p>
+                            <button class="copy-field" id="copy-email" type="button" data-email="hamdynashat125@gmail.com" aria-label="Copy email address hamdynashat125@gmail.com">
+                                <span class="copy-text">hamdynashat125@gmail.com</span>
+                                <span class="copy-action"><i class="fa-regular fa-copy" aria-hidden="true"></i></span>
+                            </button>
                         </div>
-                        <div class="skill-item">
-                            <i class="fas fa-database"></i>
-                            <span>SQL & ERD Modeling</span>
-                            <p>Relational database design and query handling</p>
+                        <div class="call-row">
+                            <a class="call-card wa" href="https://wa.me/201010654317" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span><b>WhatsApp</b>+20 101 065 4317</span>
+                            </a>
+                            <a class="call-card" href="tel:+201010654317">
+                                <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+                                <span><b>Direct Call</b>+20 101 065 4317</span>
+                            </a>
                         </div>
-                        <div class="skill-item">
-                            <i class="fas fa-paint-brush"></i>
-                            <span>Prototyping & Wireframing</span>
-                            <p>User-focused mobile interfaces</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Soft Skills</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fas fa-lightbulb"></i>
-                            <span>Problem-Solving & Analytical Thinking</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-palette"></i>
-                            <span>Creativity & Innovation</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-users"></i>
-                            <span>Teamwork & Collaboration</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-crown"></i>
-                            <span>Leadership & Responsibility</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Languages</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fas fa-flag"></i>
-                            <span>Arabic - Native</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-flag"></i>
-                            <span>English - C1 Certified</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-flag"></i>
-                            <span>French - Basic Understanding</span>
-                        </div>
+                        <a class="cv-strip" href="assets/cv/Hamdy_Nashat_CV.pdf" download>
+                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                            <span><b>Hamdy_Nashat_CV.pdf</b>One-click download, always up to date</span>
+                            <i class="fa-solid fa-download strip-end" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-mosque"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Tasabee7 App</h3>
-                        <p>Tasabee7 – Digital Dhikr & Achievement Tracker. A mobile application designed to help users practice daily dhikr (remembrance of Allah) in an organized and engaging way.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Flutter</span>
-                            <span class="tech-tag">Mobile App</span>
-                            <span class="tech-tag">Productivity</span>
-                            <span class="tech-tag">Spirituality</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://drive.google.com/file/d/1-H_8MG-pJ1qkN4N8D_C84cX5gi7TEG4-/view?usp=drive_link" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-microchip"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>FlexiFair</h3>
-                        <p>Research on a scheduling tool that optimizes CPU resource allocation efficiently.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Research</span>
-                            <span class="tech-tag">CPU Scheduling</span>
-                            <span class="tech-tag">Algorithm Design</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://drive.google.com/file/d/1YgpVWMBPvcxUEw84jKG4hH77_FFtojfH/view?usp=sharing" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-calculator"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Counter App</h3>
-                        <p>A user-friendly app built with Flutter for tracking counts easily.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Flutter</span>
-                            <span class="tech-tag">Dart</span>
-                            <span class="tech-tag">Mobile Development</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://drive.google.com/file/d/1pG5zlPv2MkUEGEJGJHQv4PSMBQ4me1DC/view" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Social Media App (Login & Home)</h3>
-                        <p>Login & Home screens for a social media application with modern UI design.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Flutter</span>
-                            <span class="tech-tag">UI/UX</span>
-                            <span class="tech-tag">Mobile Design</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://drive.google.com/file/d/1pG5zlPv2MkUEGEJGJHQv4PSMBQ4me1DC/view" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Tutoring System UI</h3>
-                        <p>A desktop UI prototype designed to enhance tutoring experience and management.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">UI/UX Design</span>
-                            <span class="tech-tag">Desktop</span>
-                            <span class="tech-tag">Prototyping</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://www.linkedin.com/posts/hamdynashat_so-happy-to-share-my-first-post-on-linkedin-activity-7276575799871172608-aj2c/" target="_blank" class="project-link"><i class="fab fa-linkedin"></i> View on LinkedIn</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-shopping-cart"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Cart Simulation App</h3>
-                        <p>E-commerce cart simulation with interactive features and smooth user experience.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Flutter</span>
-                            <span class="tech-tag">E-commerce</span>
-                            <span class="tech-tag">Simulation</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://drive.google.com/file/d/1DHORAQmHBUIkb5JV5hMUkUoeu0UqkCvn/view" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-images"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Background Gallery App</h3>
-                        <p>A simple app with three screens showing smooth navigation and background gallery functionality.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Flutter</span>
-                            <span class="tech-tag">Dart</span>
-                            <span class="tech-tag">Mobile Development</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://drive.google.com/file/d/1X3mujMboE8j4jeE0hORXuM6QZKEB3jw2/view?usp=sharing" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Experience & Education</h2>
-            <div class="experience-content">
-                <div class="experience-section">
-                    <h3>Experience</h3>
-                    <div class="experience-items">
-                        <div class="experience-item">
-                            <div class="experience-icon">
-                                <i class="fas fa-briefcase"></i>
-                            </div>
-                            <div class="experience-content">
-                                <h4>Freelancing</h4>
-                                <p>Gained valuable experience through projects on Upwork.</p>
-                            </div>
-                        </div>
-                        <div class="experience-item">
-                            <div class="experience-icon">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <div class="experience-content">
-                                <h4>DEPI Program</h4>
-                                <p>Enhanced skills and knowledge through this enriching program.</p>
-                            </div>
-                        </div>
-                        <div class="experience-item">
-                            <div class="experience-icon">
-                                <i class="fas fa-microphone"></i>
-                            </div>
-                            <div class="experience-content">
-                                <h4>Seminars</h4>
-                                <p>Attended seminars focused on Communication and AI advancements.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="education-section">
-                    <h3>Education</h3>
-                    <div class="education-items">
-                        <div class="education-item">
-                            <div class="education-icon">
-                                <i class="fas fa-university"></i>
-                            </div>
-                            <div class="education-content">
-                                <h4>Bachelor of Computers and Information</h4>
-                                <p class="institution">Tanta University</p>
-                                <p class="duration">October 2023 – July 2027</p>
-                                <p class="gpa">GPA: 3.5/4.0</p>
-                            </div>
-                        </div>
-                        <div class="education-item">
-                            <div class="education-icon">
-                                <i class="fas fa-rocket"></i>
-                            </div>
-                            <div class="education-content">
-                                <h4>Digital Egypt Pioneers Initiative (DEPI)</h4>
-                                <p class="institution">Software Development – Cross Platform</p>
-                                <p class="duration">June 2025 – Dec 2025</p>
-                                <p class="track">Mobile App Developer Track</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="certifications-section">
-                    <h3>Certifications</h3>
-                    <div class="certifications-grid">
-                        <div class="cert-item">
-                            <i class="fas fa-robot"></i>
-                            <h4>Gen AI Certificate</h4>
-                            <p>Zero to Generative AI Application Development Mastery - Udemy</p>
-                        </div>
-                        <div class="cert-item">
-                            <i class="fab fa-cuttlefish"></i>
-                            <h4>C++ Certificate</h4>
-                            <p>The C++ Learning Guide - Udemy</p>
-                        </div>
-                        <div class="cert-item">
-                            <i class="fas fa-crown"></i>
-                            <h4>Leadership Certificate</h4>
-                            <p>How to Become a Thought Leader in Your Industry - Udemy</p>
-                        </div>
-                        <div class="cert-item">
-                            <i class="fas fa-code"></i>
-                            <h4>Dart Certificate</h4>
-                            <p>The Complete Dart Learning Guide - Udemy</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="upcoming-certifications-section">
-                    <h3>Upcoming Certifications</h3>
-                    <div class="upcoming-certs-grid">
-                        <div class="upcoming-cert-item">
-                            <i class="fas fa-mobile-alt"></i>
-                            <h4>The Complete Flutter & Dart</h4>
-                            <p>Basics to Advanced [Arabic] - Udemy</p>
-                            <span class="status-badge">In Progress</span>
-                        </div>
-                        <div class="upcoming-cert-item">
-                            <i class="fas fa-brain"></i>
-                            <h4>AI for Work Mastery</h4>
-                            <p>Introduction to AI Essentials - Udemy</p>
-                            <span class="status-badge">Planned</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's work together!</h3>
-                    <p>I'm always open to discussing new opportunities, collaborations, or just having a chat about technology and innovation.</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <span>hamdynashat125@gmail.com</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <span>+20 1010654317</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Giza, Egypt</span>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://linkedin.com/in/hamdynashat" target="_blank" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/hamdynashat" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="https://drive.google.com/file/d/1WCnyAShhXd-tYzSx8pM9FWZnsFVi4bx6/view?usp=sharing" target="_blank" class="social-link"><i class="fas fa-file-pdf"></i></a>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <form>
-                        <div class="form-group">
-                            <input type="text" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" placeholder="Subject" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Your Message" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-info">
-                    <h3>Hamdy Nashat</h3>
-                    <p>Flutter Developer & Mobile App Specialist</p>
-                </div>
-                <div class="footer-contact">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:hamdynashat125@gmail.com">hamdynashat125@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <a href="tel:+201010654317">+20 1010654317</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Giza, Egypt</span>
-                    </div>
-                </div>
-                <div class="footer-social">
-                    <a href="https://linkedin.com/in/hamdynashat" target="_blank" class="social-link">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/hamdynashat" target="_blank" class="social-link">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Hamdy Nashat. All rights reserved.</p>
+        <div class="container footer-inner">
+            <a class="brand brand-footer" href="#home">
+                <span class="brand-mark" aria-hidden="true">HN</span>
+                <span class="brand-name">Hamdy<b>Nashat</b></span>
+            </a>
+            <p class="footer-note">© <span id="year">2026</span> Hamdy Nashat · Flutter Developer &amp; Software Engineer · Built with care in Giza, Egypt</p>
+            <div class="footer-social">
+                <a href="https://github.com/hamdynashat" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                <a href="https://linkedin.com/in/hamdynashat" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Portfolio Icons -->
-    <div class="floating-icons">
-        <div class="floating-icon flutter-icon" data-tooltip="Flutter">
-            <i class="fab fa-flutter"></i>
-        </div>
-        <div class="floating-icon dart-icon" data-tooltip="Dart">
-            <i class="fas fa-code"></i>
-        </div>
-        <div class="floating-icon mobile-icon" data-tooltip="Mobile Development">
-            <i class="fas fa-mobile-alt"></i>
-        </div>
-        <div class="floating-icon firebase-icon" data-tooltip="Firebase">
-            <i class="fas fa-fire"></i>
-        </div>
-        <div class="floating-icon git-icon" data-tooltip="Git & GitHub">
-            <i class="fab fa-git-alt"></i>
-        </div>
-        <div class="floating-icon android-icon" data-tooltip="Android">
-            <i class="fab fa-android"></i>
-        </div>
-        <div class="floating-icon ios-icon" data-tooltip="iOS">
-            <i class="fab fa-apple"></i>
-        </div>
-        <div class="floating-icon database-icon" data-tooltip="Database">
-            <i class="fas fa-database"></i>
-        </div>
-        <div class="floating-icon api-icon" data-tooltip="API Integration">
-            <i class="fas fa-plug"></i>
-        </div>
-        <div class="floating-icon ui-icon" data-tooltip="UI/UX Design">
-            <i class="fas fa-paint-brush"></i>
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+    <div class="modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-panel">
+            <div class="modal-bar">
+                <p class="modal-title mono" id="modal-title">Certificate</p>
+                <div class="modal-actions">
+                    <a class="icon-btn" id="modal-download" href="#" download title="Download file" aria-label="Download certificate"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+                    <button class="icon-btn" type="button" data-close aria-label="Close preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="modal-stage" id="modal-stage"></div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
     <script src="script.js"></script>
 </body>
 </html>

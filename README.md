@@ -1,162 +1,64 @@
-# Hamdy Nashat - Flutter Developer Portfolio
+# Hamdy Nashat · Flutter Developer Portfolio
 
-A modern, responsive portfolio website with dual themes (Dark & Light) showcasing the work and skills of Hamdy Nashat, a passionate Flutter developer and Computer Science student.
+Ultra-modern, interactive single-page portfolio for **Hamdy Nashat** (Flutter Developer & Software Engineer, Giza, Egypt). Built as dependency-light static HTML5/CSS/JS for instant GitHub Pages deployment.
 
-## 🌟 Features
+## Stack
 
-### 🎨 Dual Theme System
-- **Light Theme**: Elegant beige and brown color scheme
-- **Dark Theme**: Neon lights with blue shades and particle effects
-- **Theme Toggle**: Switch between themes with a single click
-- **Persistent Theme**: Your theme preference is saved locally
+- **Semantic HTML5** · single page, SEO + Open Graph meta
+- **Modern CSS3** · custom design tokens, glassmorphism, aurora gradients, dot-grid atmosphere, dark/light themes
+- **Vanilla JavaScript (ES6+)** · zero frameworks, zero build step
+- **Font Awesome 6.5** + Google Fonts (Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono)
 
-### 📱 Responsive Design
-- Fully responsive layout that works on all devices
-- Mobile-first approach with hamburger navigation
-- Optimized for desktop, tablet, and mobile screens
+## Sections
 
-### ✨ Interactive Elements
-- Smooth scrolling navigation
-- Typing animations for hero section
-- Fade-in animations for sections
-- Hover effects with neon glows (dark theme)
-- Ripple effects on buttons
-- Parallax scrolling effects
-- Floating profile image animation
+1. **Hero & Identity** · status badge (DEPI Round 5), typed role rotator, elevator pitch, CTAs (`Explore Projects` / `Download CV` / `Contact Me`), social rail, glass portrait card with floating tech chips
+2. **Core Metrics** · animated counters: 3.5/4.0 GPA · +230 DEPI hours · 5+ projects · AppOut Top-10 finalist
+3. **Technical Skills Matrix** · 6 interactive category cards with skill badges + language meters
+4. **Projects Showcase** · filter tabs (*All / Mobile Apps / Research & Systems*): FocusFlow, CSL, Pixelify, FlexiFair, Tasabee7
+5. **Verified Credentials** · 8 certificates with lightbox preview modal (PDF viewer / image) + direct download
+6. **Experience Timeline** · DEPI Round 5 (current), Digitera, DEPI Round 3
+7. **Extracurricular** · AppOut Hackathon, Ibda'a Festival, GDG Cairo DevFest
+8. **Contact & Footer** · one-click copy-email card, WhatsApp/call cards, CV download strip, back-to-top button
 
-### 📋 Sections Included
-- **Hero Section**: Introduction with profile picture and social links
-- **About Me**: Personal story and background
-- **What I Do**: Services and expertise areas
-- **Skills & Expertise**: Technical skills and soft skills
-- **Featured Projects**: Showcase of your work
-- **Experience & Education**: Professional journey and certifications
-- **Contact**: Contact form and information
+## Structure
 
-## 🚀 Getting Started
-
-### Prerequisites
-- A modern web browser (Chrome, Firefox, Safari, Edge)
-- No additional software required
-
-### Installation
-1. Download or clone the portfolio files
-2. Open `index.html` in your web browser
-3. That's it! Your portfolio is ready to use
-
-### File Structure
 ```
 portfolio-website/
-├── index.html          # Main HTML file
-├── styles.css          # CSS with dual theme support
-├── script.js           # JavaScript functionality
-└── README.md           # This documentation
+├── index.html              # Single-page markup
+├── styles.css              # Design system (dark/light tokens)
+├── script.js               # Interactions (no dependencies)
+└── assets/
+    ├── cv/Hamdy_Nashat_CV.pdf      # Resume (all CTAs point here)
+    ├── certs/                      # 8 verified certificate files
+    └── img/profile.jpg             # Profile photo (local)
 ```
 
-## 🎨 Customization
+## Features
 
-### Personal Information
-Edit the following in `index.html`:
-- Name and title in hero section
-- About me content
-- Contact information (email, phone, location)
-- Social media links
-- Project information
-- Skills and technologies
+- Dark/light theme toggle with `localStorage` persistence (respects OS preference on first visit)
+- Scroll-spy navigation + mobile glass dropdown menu
+- IntersectionObserver reveal animations and count-up metrics
+- Project category filtering with enter animations
+- Certificate lightbox modal (Esc / backdrop close, focus management)
+- Copy-to-clipboard email card with toast feedback (secure-context aware)
+- Scroll progress bar, cursor spotlight on cards, background parallax
+- Fully responsive, mobile-first; honors `prefers-reduced-motion`
 
-### Profile Picture
-- Replace the Google Drive image URL with your own image
-- Recommended size: 400x400px or larger
-- Supported formats: JPG, PNG, WebP
+## Local Development
 
-### Resume
-- Update the Google Drive resume link with your own
-- The link opens in a new tab for easy viewing and downloading
+Open `index.html` directly, or serve:
 
-### Colors and Styling
-The website uses CSS custom properties for easy theming:
+```
+python -m http.server 8000
+```
 
-**Light Theme Colors:**
-- Primary: Beige (#d2b48c)
-- Secondary: Brown (#8b4513)
-- Background: Cream (#faf8f5)
+## Deployment (GitHub Pages)
 
-**Dark Theme Colors:**
-- Primary: Neon Blue (#00d4ff)
-- Secondary: Dark Blue (#0099cc)
-- Background: Dark Navy (#0a0a0f)
+Push to a repo branch and enable **Settings → Pages → Deploy from branch**. No build step required.
 
-### Adding New Projects
-1. Duplicate a project card in the projects section
-2. Update the project image, title, description, and technologies
-3. Add actual links to your project repositories or live demos
+## Contact
 
-## 🔧 Technical Details
-
-### Technologies Used
-- **HTML5**: Semantic markup structure
-- **CSS3**: Modern styling with CSS Grid, Flexbox, and custom properties
-- **JavaScript (ES6+)**: Interactive functionality and theme switching
-- **Font Awesome**: Icons throughout the website
-- **Google Fonts**: Inter font family
-
-### Browser Support
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-### Performance Features
-- Optimized images and icons
-- Smooth animations with CSS transitions
-- Efficient JavaScript with event delegation
-- Lazy loading animations
-- Minimal external dependencies
-
-## 📱 Mobile Optimization
-
-The website is fully responsive and includes:
-- Mobile hamburger menu
-- Touch-friendly interface
-- Optimized typography for small screens
-- Responsive grid layouts
-- Mobile-specific animations
-
-## 🌐 Deployment
-
-### Local Development
-Simply open `index.html` in your browser for local development and testing.
-
-### Web Hosting
-Upload all files to any web hosting service:
-- GitHub Pages
-- Netlify
-- Vercel
-- Traditional web hosting
-
-### Custom Domain
-Point your custom domain to your hosting service for a professional web address.
-
-## 📞 Contact Information
-
-**Hamdy Nashat**
 - Email: hamdynashat125@gmail.com
-- Phone: +20 1010654317
-- Location: Giza, Egypt
+- Phone/WhatsApp: +20 101 065 4317
 - LinkedIn: [linkedin.com/in/hamdynashat](https://linkedin.com/in/hamdynashat)
 - GitHub: [github.com/hamdynashat](https://github.com/hamdynashat)
-
-## 📄 License
-
-This portfolio template is open source and available under the MIT License. Feel free to use it for your own portfolio or modify it as needed.
-
-## 🙏 Acknowledgments
-
-- Font Awesome for the beautiful icons
-- Google Fonts for the Inter font family
-- All the developers who inspired this design
-
----
-
-**Note**: This portfolio is specifically designed for Hamdy Nashat, a Flutter developer and Computer Science student. Remember to replace placeholder content with your actual information and links.
