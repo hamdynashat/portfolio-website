@@ -1287,6 +1287,11 @@ html[data-theme="light"] .tab.is-active {
     --g2: #34d399;
 }
 
+.pv-sahaba {
+        --g1: #d97706;
+    --g2: #059669;
+}
+
 .project-body {
     display: flex;
     flex-direction: column;
