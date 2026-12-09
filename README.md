@@ -14,7 +14,7 @@ Ultra-modern, interactive single-page portfolio for **Hamdy Nashat** (Flutter De
 1. **Hero & Identity** · status badge (DEPI Round 5), typed role rotator, elevator pitch, CTAs (`Explore Projects` / `Download CV` / `Contact Me`), social rail, glass portrait card with floating tech chips
 2. **Core Metrics** · animated counters: 3.5/4.0 GPA · +230 DEPI hours · 5+ projects · AppOut Top-10 finalist
 3. **Technical Skills Matrix** · 6 interactive category cards with skill badges + language meters
-4. **Projects Showcase** · filter tabs (*All / Mobile Apps / Research & Systems*): FocusFlow, CSL, Pixelify, FlexiFair, Tasabee7
+4. **Projects Showcase** · filter tabs (*All / Mobile Apps / Research & Systems*): FocusFlow, CSL, Pixelify, FlexiFair, Tasabee7, Siyar Al-Sahaba
 5. **Verified Credentials** · 8 certificates with lightbox preview modal (PDF viewer / image) + direct download
 6. **Experience Timeline** · DEPI Round 5 (current), Digitera, DEPI Round 3
 7. **Extracurricular** · AppOut Hackathon, Ibda'a Festival, GDG Cairo DevFest
